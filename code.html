@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nodes Management - KubeOps Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4cd7f6",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary-container": "#7d0023",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-tint": "#4cd7f6",
+                        "on-tertiary": "#67001b",
+                        "on-background": "#dae2fd",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-surface-variant": "#bcc9cd",
+                        "secondary": "#4edea3",
+                        "tertiary-container": "#ff7f8b",
+                        "surface-bright": "#31394d",
+                        "on-secondary": "#003824",
+                        "on-surface": "#dae2fd",
+                        "tertiary": "#ffb2b7",
+                        "inverse-surface": "#dae2fd",
+                        "outline": "#869397",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-primary": "#003640",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container": "#171f33",
+                        "inverse-on-surface": "#283044",
+                        "error": "#ffb4ab",
+                        "background": "#0b1326",
+                        "surface-variant": "#2d3449",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "outline-variant": "#3d494c",
+                        "primary-container": "#06b6d4",
+                        "surface-container-low": "#131b2e",
+                        "primary-fixed": "#acedff",
+                        "inverse-primary": "#00687a",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary-fixed": "#001f26",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-container": "#00a572",
+                        "surface": "#0b1326",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#00424f",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#00311f",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "surface-dim": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sidebar-width": "260px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-surface'); }
+    </style>
+</head>
+<body class="antialiased min-h-screen font-body-md text-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-surface dark:bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">KubeOps Pro</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-high border-b border-outline-variant focus:border-primary transition-colors text-on-surface font-code-md text-code-md pl-xl pr-sm py-sm rounded-t-DEFAULT outline-none w-64" placeholder="Search resources..." type="text"/>
+</div>
+<button aria-label="notifications" class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-sm rounded-full cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="settings" class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-sm rounded-full cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="bg-primary text-on-primary font-headline-sm text-headline-sm px-md py-sm rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors ml-sm cursor-pointer active:scale-95">
+                Create Resource
+            </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden ml-sm border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A small, professional headshot avatar for a user profile, featuring a clean, minimalist blue background. The aesthetic is corporate and modern, matching the high-end technical feel of the DevOps dashboard." src="https://lh3.googleusercontent.com/aida/ADBb0uhPYX4fWx9FrAU1YGrpYHUADe0duQJwrjQjSCTmJHZj-R4o-0oJUolyAqZibA69o5YK54erdJNauvk6DVFdMKLnAih8OO059ME3w2TOaqkJ9TBP8-R5qC5jMKpF6sHrquvFCLZxz9m9yjjJ84mdxHfOvIbJBIX8mjzxxjNeSPPUyf13xZtaneHPZe2E1AI4ml2QC9RjYJ9CbQzgahUkdRi8On86bPF5szQjO4WJZRPKA0n7TzPonkKF"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full flex-col py-md bg-surface-container dark:bg-surface-container border-r border-outline-variant w-sidebar-width pt-[80px]">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="dns">dns</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Production-01</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">us-east-1</p>
+</div>
+</div>
+</div>
+<ul class="flex-1 px-sm space-y-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-semibold rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dns" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dns</span>
+<span class="font-body-sm text-body-sm">Nodes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="font-body-sm text-body-sm">Pods</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-body-sm text-body-sm">Deployments</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="lan">lan</span>
+<span class="font-body-sm text-body-sm">Services</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-sm pt-md border-t border-outline-variant">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-sm text-body-sm">Documentation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-[80px] md:pl-[260px] pb-[60px] min-h-screen">
+<div class="p-lg max-w-7xl mx-auto">
+<!-- Header Area -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-lg gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Nodes Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and monitor cluster computing resources.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline text-on-surface font-body-md text-body-md rounded-DEFAULT hover:bg-surface-container-high transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+                        Refresh
+                    </button>
+<button class="bg-primary text-on-primary px-md py-sm font-headline-sm text-headline-sm rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors flex items-center gap-xs shadow-[0_0_12px_rgba(76,215,246,0.3)]">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        Add Node
+                    </button>
+</div>
+</div>
+<!-- Stats/Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-lg">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs">Total Nodes</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">6</span>
+<span class="material-symbols-outlined text-outline" data-icon="dns">dns</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs">Ready Status</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-secondary">6/6</span>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs">Avg CPU Usage</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">42%</span>
+<div class="w-16 h-8 flex items-end gap-[2px]">
+<div class="w-full bg-primary/20 h-[30%]"></div>
+<div class="w-full bg-primary/40 h-[50%]"></div>
+<div class="w-full bg-primary/60 h-[40%]"></div>
+<div class="w-full bg-primary/80 h-[70%]"></div>
+<div class="w-full bg-primary h-[42%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xs">Avg Mem Usage</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">68%</span>
+<div class="w-16 h-8 flex items-end gap-[2px]">
+<div class="w-full bg-secondary/20 h-[50%]"></div>
+<div class="w-full bg-secondary/40 h-[60%]"></div>
+<div class="w-full bg-secondary/60 h-[80%]"></div>
+<div class="w-full bg-secondary/80 h-[75%]"></div>
+<div class="w-full bg-secondary h-[68%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Nodes Table Container -->
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-high/50">
+<div class="flex items-center gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[18px]" data-icon="filter_list">filter_list</span>
+<input class="bg-surface border-b border-outline-variant focus:border-primary transition-colors text-on-surface font-code-md text-code-md pl-xl pr-sm py-[4px] rounded-t-DEFAULT outline-none w-48 text-[12px]" placeholder="Filter nodes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<button class="p-xs hover:bg-surface-variant rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="view_list">view_list</span></button>
+<button class="p-xs hover:bg-surface-variant rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="grid_view">grid_view</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant font-label-caps text-label-caps text-on-surface-variant uppercase">
+<th class="px-md py-sm font-semibold tracking-wider">Name</th>
+<th class="px-md py-sm font-semibold tracking-wider">Status</th>
+<th class="px-md py-sm font-semibold tracking-wider">Role</th>
+<th class="px-md py-sm font-semibold tracking-wider w-48">CPU</th>
+<th class="px-md py-sm font-semibold tracking-wider w-48">Memory</th>
+<th class="px-md py-sm font-semibold tracking-wider">Version</th>
+<th class="px-md py-sm font-semibold tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-outline-variant/50">
+<!-- Node Row 1 (Master) -->
+<tr class="hover:bg-surface-container-high transition-colors h-[40px] group">
+<td class="px-md py-sm font-code-md text-code-md text-on-surface flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    master-01
+                                </td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary/10 text-secondary border border-secondary/20">Ready</span>
+</td>
+<td class="px-md py-sm text-on-surface-variant">Master</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">12%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 12%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">34%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 34%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant text-[11px]">v1.24.8</td>
+<td class="px-md py-sm text-right">
+<div class="flex justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Details</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Cordon</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/50 rounded-DEFAULT transition-colors">Drain</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Node Row 2 (Worker) -->
+<tr class="hover:bg-surface-container-high transition-colors h-[40px] group bg-surface-container-low/30">
+<td class="px-md py-sm font-code-md text-code-md text-on-surface flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    worker-01
+                                </td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary/10 text-secondary border border-secondary/20">Ready</span>
+</td>
+<td class="px-md py-sm text-on-surface-variant">Worker</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">65%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 65%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">82%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 82%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant text-[11px]">v1.24.8</td>
+<td class="px-md py-sm text-right">
+<div class="flex justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Details</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Cordon</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/50 rounded-DEFAULT transition-colors">Drain</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Node Row 3 (Worker) -->
+<tr class="hover:bg-surface-container-high transition-colors h-[40px] group">
+<td class="px-md py-sm font-code-md text-code-md text-on-surface flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    worker-02
+                                </td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary/10 text-secondary border border-secondary/20">Ready</span>
+</td>
+<td class="px-md py-sm text-on-surface-variant">Worker</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">45%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 45%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">60%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 60%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant text-[11px]">v1.24.8</td>
+<td class="px-md py-sm text-right">
+<div class="flex justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Details</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Cordon</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/50 rounded-DEFAULT transition-colors">Drain</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Node Row 4 (Worker - Error) -->
+<tr class="hover:bg-surface-container-high transition-colors h-[40px] group bg-surface-container-low/30 border-l-2 border-l-error">
+<td class="px-md py-sm font-code-md text-code-md text-on-surface flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                                    worker-03
+                                </td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-error/10 text-error border border-error/20">NotReady</span>
+</td>
+<td class="px-md py-sm text-on-surface-variant">Worker</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">98%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 98%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm w-full">
+<span class="text-[11px] text-on-surface-variant w-8">95%</span>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 95%"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant text-[11px]">v1.24.8</td>
+<td class="px-md py-sm text-right">
+<div class="flex justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Details</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline rounded-DEFAULT transition-colors">Cordon</button>
+<button class="px-2 py-1 text-[11px] border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/50 rounded-DEFAULT transition-colors">Drain</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[16px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-sm border-t border-outline-variant flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/50">
+<span>Showing 4 of 6 nodes</span>
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-surface-variant rounded-DEFAULT transition-colors disabled:opacity-50"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-xs hover:bg-surface-variant rounded-DEFAULT transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 left-0 md:left-sidebar-width flex justify-between items-center px-lg py-sm z-40 bg-background dark:bg-background border-t border-outline-variant">
+<span class="font-body-sm text-body-sm text-outline">v1.24.8-stable</span>
+<div class="flex gap-md font-body-sm text-body-sm text-outline">
+<a class="hover:text-on-surface transition-colors" href="#">Docs</a>
+<a class="hover:text-on-surface transition-colors" href="#">API Reference</a>
+<a class="hover:text-on-surface transition-colors" href="#">Status</a>
+</div>
+</footer>
+</body></html>
